@@ -1,0 +1,27 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<h1 class="h5 mb-3">Resultados de búsqueda{% if query %} para "<em>{{ query }}</em>"{% endif %}</h1>
+
+<form class="row g-2 mb-3" action="{% url 'search' %}" method="get">
+  <div class="col-auto">
+    <input type="text" class="form-control" name="q" placeholder="Buscar posts..." value="{{ request.GET.q }}">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-primary" type="submit">Buscar</button>
+  </div>
+</form>
+
+{% if results %}
+  <div class="list-group">
+    {% for post in results %}
+      <div class="list-group-item">
+        <h3 class="h6 mb-1">{{ post.title }}</h3>
+        <small class="text-muted">por {{ post.author.name }} {% if post.category %}· en {{ post.category.name }}{% endif %} · {{ post.created_at|date:"d/m/Y H:i" }}</small>
+        <p class="mb-0 mt-2">{{ post.content|truncatechars:140 }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No hay resultados.</p>
+{% endif %}
+{% endblock %}

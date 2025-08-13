@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<div class="p-4 mb-4 bg-light rounded-3">
+  <div class="container-fluid py-2">
+    <h1 class="display-6">Bienvenido/a a tu primer Blog en Django</h1>
+    <p class="col-md-10 fs-6">Este proyecto demuestra MVT, herencia de plantillas, 3 modelos, formularios de alta y búsqueda.</p>
+    <a href="{% url 'create_post' %}" class="btn btn-primary btn-sm">Crear tu primer Post</a>
+  </div>
+</div>
+
+<h2 class="h5 mb-3">Últimos posts</h2>
+{% if posts %}
+  <div class="list-group">
+    {% for post in posts %}
+      <div class="list-group-item">
+        <h3 class="h6 mb-1">{{ post.title }}</h3>
+        <small class="text-muted">por {{ post.author.name }} {% if post.category %}· en {{ post.category.name }}{% endif %} · {{ post.created_at|date:"d/m/Y H:i" }}</small>
+        <p class="mb-0 mt-2">{{ post.content|truncatechars:140 }}</p>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No hay posts aún. ¡Crea el primero!</p>
+{% endif %}
+{% endblock %}
